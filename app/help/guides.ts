@@ -1,12 +1,18 @@
-import { adwicePlans } from "../../config/adwice-plans";
+import { publishedAdwicePlans } from "../../config/adwice-plans";
 import { email } from "../seo";
 
-const [search, social, pro] = adwicePlans;
-const feeRanges = [
-  `USD ${search.monthlyPlatformFees.USD}–${pro.monthlyPlatformFees.USD}`,
-  `EUR ${search.monthlyPlatformFees.EUR}–${pro.monthlyPlatformFees.EUR}`,
-  `INR ${search.monthlyPlatformFees.INR.toLocaleString("en-IN")}–${pro.monthlyPlatformFees.INR.toLocaleString("en-IN")}`,
-].join(", ");
+const feeRanges = (["USD", "EUR", "INR"] as const).map((currency) => {
+  const fees = publishedAdwicePlans.map(({ monthlyPlatformFees }) => monthlyPlatformFees[currency]);
+  const min = Math.min(...fees);
+  const max = Math.max(...fees);
+  const format = new Intl.NumberFormat(currency === "INR" ? "en-IN" : "en-US");
+  return min === max
+    ? `${currency} ${format.format(min)}`
+    : `${currency} ${format.format(min)}–${format.format(max)}`;
+}).join(", ");
+const usdFees = new Intl.ListFormat("en").format(
+  publishedAdwicePlans.map(({ label, monthlyPlatformFees }) => `${monthlyPlatformFees.USD} for ${label}`),
+);
 const published = "2026-12-19";
 
 type Guide = {
@@ -28,11 +34,11 @@ export const guides: Guide[] = [
     slug: "online-advertising-cost",
     title: "How Much Do Online Ads Cost?",
     question: "How much do online ads cost with Adwice?",
-    description: "See the current Adwice monthly fee ranges for Search Ads, Social Ads, and Pro, and learn how to budget for ad spend separately.",
-    answer: `Online ads with Adwice have two costs: the monthly platform fee and the budget you spend on Google Ads or Meta Ads. For Search Ads, Social Ads, and Pro, monthly platform fees range from ${feeRanges}. Your ad spend is billed separately.`,
+    description: "Learn about Adwice monthly platform fees and how to budget for ad spend separately.",
+    answer: `Online ads with Adwice have two costs: the monthly platform fee and the budget you spend on Google Ads or Meta Ads. ${publishedAdwicePlans.length ? `Current monthly platform fees by currency are ${feeRanges}.` : "No campaign plans are currently available."} Your ad spend is billed separately.`,
     heading: "How to budget for online advertising costs",
     details: [
-      `In USD, the monthly platform fee is ${search.monthlyPlatformFees.USD} for Search Ads, ${social.monthlyPlatformFees.USD} for Social Ads, and ${pro.monthlyPlatformFees.USD} for Pro. The campaign planner shows the fees in your selected currency and any tax it calculates.`,
+      ...(usdFees ? [`Monthly platform fees in USD are ${usdFees}. The campaign planner shows fees and any applicable tax in your selected currency.`] : []),
       "Start with the channel that fits your goal. In the planner, select a plan and adjust the ad budget to see how media spend and the platform fee affect your estimated total.",
     ],
     faq: [

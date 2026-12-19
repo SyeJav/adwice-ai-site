@@ -2,7 +2,7 @@
 import { FormEvent, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { adwicePlans, type AdwicePlanId } from "../config/adwice-plans";
+import { publishedAdwicePlans, type AdwicePlanId } from "../config/adwice-plans";
 import { homeFaq } from "./home-faq";
 import { SiteFooter } from "./components/site-footer";
 import { MobileMenu } from "./components/mobile-menu";
@@ -85,7 +85,7 @@ export default function Home() {
     [sent, setSent] = useState(false),
     [error, setError] = useState("");
   const price = pricing[currency],
-    plan = adwicePlans.find(({ id }) => id === selectedPlanId) ?? null,
+    plan = publishedAdwicePlans.find(({ id }) => id === selectedPlanId) ?? null,
     fee = plan?.monthlyPlatformFees[currency] ?? 0,
     subtotal = budget + fee,
     gst = currency === "INR" ? Math.round(subtotal * 0.18) : 0,
@@ -336,7 +336,7 @@ export default function Home() {
                 </select>
               </label>
               <div className="platformGrid">
-                {adwicePlans.map((item) => {
+                {publishedAdwicePlans.map((item) => {
                   return (
                     <button
                       type="button"
@@ -425,7 +425,9 @@ export default function Home() {
               />
               {!plan && (
                 <p className="selectionHint">
-                  Select a plan to continue.
+                  {publishedAdwicePlans.length
+                    ? "Select a plan to continue."
+                    : "No campaign plans are currently available."}
                 </p>
               )}
             </div>
