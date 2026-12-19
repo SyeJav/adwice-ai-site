@@ -248,7 +248,8 @@ export async function handleAdwiceRequest(
   };
 
   try {
-    const apiConfig = apiConfigFor(currencyFrom(input), env);
+    const currency = currencyFrom(input);
+    const apiConfig = apiConfigFor(currency, env);
     const headers: Record<string, string> = {
       "Content-Type": "application/json",
       Accept: "application/json",
@@ -259,18 +260,29 @@ export async function handleAdwiceRequest(
       headers,
       body: JSON.stringify(payload),
     });
-    const data = await upstream.json().catch(() => null);
+    const body = await upstream.text();
+    let data: unknown;
+    try {
+      data = JSON.parse(body);
+    } catch {
+      data = null;
+    }
     if (upstream.status === 422 && data && typeof data === "object")
       return json(data, 422);
-    if (!upstream.ok || !data || typeof data !== "object") {
-      console.error("Adwice API returned an unexpected response.", {
-        status: upstream.status,
-        currency: currencyFrom(input),
-      });
+    if (upstream.ok && !body.trim())
+      return json(
+        { status: "success", message: "Your request was received." },
+        200,
+      );
+    if (!upstream.ok || !data || typeof data !== "object" || Array.isArray(data)) {
+      console.error(
+        `Adwice registration could not be confirmed (${currency}, HTTP ${upstream.status}).`,
+      );
       return json(
         {
           status: "error",
-          message: "We couldn't submit your request right now.",
+          message:
+            "We couldn't confirm your registration. If you received a setup email, use the link in that email.",
         },
         502,
       );

@@ -16,6 +16,13 @@ export function LeadProofScripts({
     return null;
   }
 
+  if (
+    process.env.NODE_ENV === "development" &&
+    /^https:\/\/(?:leads|leadproof)\.myadwice\.com\//.test(scriptUrl)
+  ) {
+    return null;
+  }
+
   return (
     <>
       <Script id="leadproof-consent" strategy="beforeInteractive">
