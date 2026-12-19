@@ -138,3 +138,18 @@ categories. Category weights are defined near the top of that file and sum to
 npm run lint
 npm test
 ```
+
+### Search discovery after deployment
+
+`npm run build` generates `public/sitemap.xml` and `public/llms.txt` from
+the public page list. Run builds from the Git checkout so sitemap dates can
+use content-source history. Next.js standalone deployments must ship the
+`public/` directory alongside the server bundle.
+
+After publishing the build to `https://myadwice.com`, run
+`npm run indexnow:postdeploy` from the build directory. The command checks
+the live sitemap and verification key before submitting. Keep the accepted
+submission state between deploys by setting `INDEXNOW_STATE_FILE` to an
+absolute path on persistent storage. The first run submits all public URLs.
+Subsequent runs submit added, updated, and removed URLs. To preview the list
+without submitting, run `npm run indexnow:postdeploy -- --dry-run`.

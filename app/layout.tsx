@@ -3,49 +3,13 @@ import Script from "next/script";
 import { ConsentBanner } from "./components/consent-banner";
 import { LeadProofScripts } from "./components/leadproof-scripts";
 import "./globals.css";
+import { jsonLd, origin, siteSchema } from "./seo";
+
 export const metadata: Metadata = {
-  title: "Adwice | AI-Powered Google & Meta Advertising",
-  description:
-    "Plan, launch, optimize, and report on Google and Meta campaigns with AI—built for growing businesses and white-label agencies.",
-  keywords: [
-    "AI advertising platform",
-    "Google Ads management",
-    "Meta Ads management",
-    "white-label agency platform",
-  ],
-  alternates: { canonical: "https://myadwice.com/" },
-  openGraph: {
-    title: "Adwice — Turn ad spend into business growth",
-    description:
-      "AI-powered Google and Meta advertising for businesses and agencies.",
-    type: "website",
-    url: "https://myadwice.com/",
-    siteName: "Adwice",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Adwice — AI Advertising",
-    description:
-      "AI-powered Google and Meta advertising for businesses and agencies.",
-  },
-  robots: { index: true, follow: true },
+  metadataBase: new URL(origin),
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
 };
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "Adwice",
-  applicationCategory: "BusinessApplication",
-  operatingSystem: "Web",
-  description:
-    "AI-powered Google and Meta advertising for businesses and agencies.",
-  url: "https://myadwice.com/",
-  provider: {
-    "@type": "Organization",
-    name: "Adwice Technologies Private Limited",
-    url: "https://myadwice.com/",
-  },
-};
+
 export default function RootLayout({
   children,
 }: {
@@ -54,6 +18,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(siteSchema) }} />
         <LeadProofScripts
           siteKey={process.env.NEXT_PUBLIC_LEADPROOF_SITE_KEY}
           scriptUrl={process.env.NEXT_PUBLIC_LEADPROOF_SCRIPT_URL}
@@ -104,10 +69,6 @@ export default function RootLayout({
         </Script>
       </head>
       <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-        />
         {children}
         <ConsentBanner />
       </body>

@@ -6,6 +6,11 @@ import { SiteFooter } from "../components/site-footer";
 import { MobileMenu } from "../components/mobile-menu";
 import { WhatsAppLink } from "../components/whatsapp-link";
 
+import { PageSchema } from "../components/page-schema";
+import { breadcrumbs, jsonLd, pageMetadata, pages } from "../seo";
+
+const legalPaths = ["/privacy-policy", "/terms-of-service", "/cancellation-policy", "/shipping-and-delivery"] as const;
+
 type LegalSection = {
   title: string;
   paragraphs?: string[];
@@ -14,12 +19,10 @@ type LegalSection = {
 
 const legalPages: Record<
   string,
-  { title: string; description: string; sections: LegalSection[] }
+  { title: string; sections: LegalSection[] }
 > = {
   "privacy-policy": {
     title: "Privacy Policy",
-    description:
-      "How Adwice Technologies Private Limited collects and uses information.",
     sections: [
       {
         title: "Introduction",
@@ -74,7 +77,6 @@ const legalPages: Record<
   },
   "terms-of-service": {
     title: "Terms of Service",
-    description: "The terms that apply to use of Adwice and its services.",
     sections: [
       {
         title: "Introduction",
@@ -117,8 +119,6 @@ const legalPages: Record<
   },
   "cancellation-policy": {
     title: "Cancellation and Refund Policy",
-    description:
-      "Information on cancelling Adwice services and refund eligibility.",
     sections: [
       {
         title: "Cancellation Policy",
@@ -145,13 +145,12 @@ const legalPages: Record<
   },
   "shipping-and-delivery": {
     title: "Shipping and Delivery Policy",
-    description:
-      "Shipping and delivery information for Adwice services and products.",
     sections: [
       {
-        title: "Introduction",
+        title: "Online delivery and access",
         paragraphs: [
-          "Welcome to Adwice Technologies Private Limited. By accessing or using our website, services, or products, you agree to be bound by these terms and conditions. Please read them carefully. If you disagree with any part, you must refrain from using our platform.",
+          "Adwice is a digital service delivered entirely online. Your platform access is available immediately after payment.",
+          "If you need help accessing Adwice after payment, contact care@myadwice.com.",
         ],
       },
     ],
@@ -168,11 +167,9 @@ export async function generateMetadata({
   params: Promise<{ legal: string }>;
 }): Promise<Metadata> {
   const { legal } = await params;
-  const page = legalPages[legal];
-
-  return page
-    ? { title: `${page.title} | Adwice`, description: page.description }
-    : {};
+  const path = legalPaths.find((candidate) => candidate === `/${legal}`);
+  if (!path) notFound();
+  return pageMetadata(path, pages[path]);
 }
 
 export default async function LegalPage({
@@ -181,15 +178,18 @@ export default async function LegalPage({
   params: Promise<{ legal: string }>;
 }) {
   const { legal } = await params;
+  const path = legalPaths.find((candidate) => candidate === `/${legal}`);
+  if (!path) notFound();
   const page = legalPages[legal];
-  if (!page) notFound();
+  const schema = jsonLd({ "@context": "https://schema.org", ...breadcrumbs({ path, name: page.title }) });
 
   return (
     <>
+      <PageSchema json={schema} />
       <header className="nav shell">
         <Link className="brand" href="/">
           <Image
-            src="/brand/adwice-with-text.svg"
+            src="/brand/adwice-wordmark.webp"
             alt="Adwice"
             width={247}
             height={86}
@@ -220,7 +220,7 @@ export default async function LegalPage({
           <div className="shell">
             <p className="sectionTag">Legal</p>
             <h1>{page.title}</h1>
-            <p>{page.description}</p>
+            <p>{pages[path].description}</p>
           </div>
         </section>
         <article className="legalContent shell">

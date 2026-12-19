@@ -12,7 +12,9 @@
     "start": "next start",
     "website-analyzer:worker": "tsx scripts/website-analyzer-worker.ts",
     "test": "npm run build && node --import tsx --test tests/*.test.mjs",
-    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next"
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
+    "prebuild": "tsx scripts/build-discovery.ts",
+    "indexnow:postdeploy": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "bullmq": "^6.3.11",

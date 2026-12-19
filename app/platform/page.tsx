@@ -4,11 +4,28 @@ import { SiteFooter } from "../components/site-footer";
 import { MobileMenu } from "../components/mobile-menu";
 import { WhatsAppLink } from "../components/whatsapp-link";
 
-export const metadata = {
-  title: "Platform | Adwice",
-  description:
-    "AI-powered campaign creation, optimization, reporting, and platform management from Adwice.",
-};
+import { PageSchema } from "../components/page-schema";
+import { breadcrumbs, jsonLd, organizationId, origin, pageMetadata, pages } from "../seo";
+
+const path = "/platform";
+export const metadata = pageMetadata(path, pages[path]);
+
+const schema = jsonLd({
+  "@context": "https://schema.org",
+  "@graph": [
+    breadcrumbs({ path, name: pages[path].name }),
+    {
+      "@type": "Service",
+      "@id": `${origin}${path}#service`,
+      name: "Google Ads and Meta Ads Platform",
+      description: pages[path].description,
+      serviceType: "Online advertising",
+      url: origin + path,
+      provider: { "@id": organizationId },
+      areaServed: "Worldwide",
+    },
+  ],
+});
 
 const features: [string, string, string[]][] = [
   ["AI Campaign Generator", "Enter a few lines about your business and goal. Our AI writes headlines, descriptions, keywords, and targeting — producing campaigns that normally take an expert hours to create.", ["Google Ads", "Meta Ads", "AI Copywriting"]],
@@ -31,9 +48,10 @@ const platforms: [string, string, string, string[]][] = [
 export default function PlatformPage() {
   return (
     <main className="platformPage">
+      <PageSchema json={schema} />
       <header className="nav shell">
         <Link className="brand" href="/" aria-label="Adwice home">
-          <Image src="/brand/adwice-with-text.svg" alt="Adwice" width={247} height={86} />
+          <Image src="/brand/adwice-wordmark.webp" alt="Adwice" width={247} height={86} />
         </Link>
         <nav aria-label="Main navigation">
           <Link href="/#how">How it works</Link>
@@ -61,11 +79,12 @@ export default function PlatformPage() {
       <section className="platformHero">
         <div className="shell">
           <p className="eyebrow"><i /> AI-powered advertising platform</p>
-          <h1>Everything you need to <span>grow.</span></h1>
-          <p className="heroCopy">Plan, launch, optimize, and understand your advertising in one focused platform.</p>
+          <h1>Google Ads and Meta Ads <span>platform</span></h1>
+          <p className="heroCopy">Use the Adwice Google Ads and Meta Ads platform to plan, launch, and track online advertising for your small business.</p>
           <div className="actions">
             <Link className="button primary" href="/#contact">Get started <b>↗</b></Link>
             <Link className="button secondary" href="/#how">See how it works</Link>
+            <Link className="button secondary" href="/help">Read the advertising guides</Link>
           </div>
         </div>
       </section>
@@ -76,7 +95,7 @@ export default function PlatformPage() {
       </div></section>
 
       <section className="platformsCover" id="platforms"><div className="shell">
-        <p className="sectionTag">Platforms we cover</p><h2>Everything under one roof.</h2><p className="platformSectionIntro">We handle the complexity of the major platforms so you never have to log into each one.</p>
+        <p className="sectionTag">Platforms we cover</p><h2>How Google Ads and Meta Ads work on Adwice</h2><p className="platformSectionIntro">We handle the complexity of the major platforms so you never have to log into each one.</p>
         <div className="platformCoverGrid">{platforms.map(([name, type, copy, items], index) => <article key={name}><div className={`platformBadge badge${index + 1}`}>{index === 0 ? "G" : index === 1 ? "M" : index === 2 ? "⌖" : "↗"}</div><div><h3>{name}</h3><small>{type}</small></div><p>{copy}</p><ul>{items.map((item) => <li key={item}>{item}</li>)}</ul></article>)}</div>
       </div></section>
       <SiteFooter />

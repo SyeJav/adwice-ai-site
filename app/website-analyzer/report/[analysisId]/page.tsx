@@ -5,7 +5,7 @@ import { AnalyzerReport } from "../../ui";
 import { MobileMenu } from "../../../components/mobile-menu";
 import { SiteFooter } from "../../../components/site-footer";
 
-export const metadata: Metadata = { title: "Website Analysis Report | Adwice", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Website Analysis Report | Adwice", description: "View the results of a website analysis requested through Adwice.", robots: { index: false, follow: false } };
 export default async function WebsiteAnalyzerReportPage({ params }: { params: Promise<{ analysisId: string }> }) {
   const { analysisId } = await params;
   return (
@@ -13,7 +13,7 @@ export default async function WebsiteAnalyzerReportPage({ params }: { params: Pr
       <header className="nav shell analyzerNav reportNav">
         <Link className="brand" href="/">
           <Image
-            src="/brand/adwice-with-text.svg"
+            src="/brand/adwice-wordmark.webp"
             alt="Adwice"
             width={247}
             height={86}

@@ -1,0 +1,12 @@
+# Applies to all crawlers, including Googlebot, Bingbot, OAI-SearchBot,
+# ChatGPT-User, PerplexityBot, ClaudeBot and Google-Extended.
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /login
+Disallow: /cart
+Disallow: /account
+Disallow: /search
+Disallow: /api
+
+Sitemap: https://myadwice.com/sitemap.xml

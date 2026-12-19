@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { guides } from "../help/guides";
+import { contactHours, email, phones, socialProfiles } from "../seo";
 import { WhatsAppLink } from "./whatsapp-link";
 
 export function SiteFooter() {
@@ -8,7 +10,7 @@ export function SiteFooter() {
       <div className="footerBrand">
         <Link className="brand" href="/">
           <Image
-            src="/brand/adwice-with-text.svg"
+            src="/brand/adwice-wordmark.webp"
             alt="Adwice"
             width={247}
             height={86}
@@ -17,7 +19,7 @@ export function SiteFooter() {
         <p>AI-powered campaign strategy, optimization, and reporting.</p>
         <div className="socialLinks" role="group" aria-label="Follow Adwice">
           <a
-            href="https://www.linkedin.com/company/adwice-technologies/"
+            href={socialProfiles.LinkedIn}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Follow Adwice on LinkedIn"
@@ -25,7 +27,7 @@ export function SiteFooter() {
             <LinkedInIcon />
           </a>
           <a
-            href="https://www.instagram.com/ad__wice/"
+            href={socialProfiles.Instagram}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Follow Adwice on Instagram"
@@ -33,7 +35,7 @@ export function SiteFooter() {
             <InstagramIcon />
           </a>
           <a
-            href="https://www.facebook.com/profile.php?id=61567329575393"
+            href={socialProfiles.Facebook}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Follow Adwice on Facebook"
@@ -42,27 +44,31 @@ export function SiteFooter() {
           </a>
         </div>
       </div>
-      <nav className="footerLinks" aria-label="Legal links">
+      <nav className="footerLinks" aria-label="Explore Adwice">
+        <Link href="/platform">Advertising platform</Link>
         <Link href="/website-analyzer">Free Website Analyzer</Link>
         <Link href="/privacy-policy">Privacy Policy</Link>
         <Link href="/terms-of-service">Terms of Service</Link>
         <Link href="/cancellation-policy">Cancellation Policy</Link>
         <Link href="/shipping-and-delivery">Shipping and Delivery</Link>
+        <Link href="/help">Advertising guides</Link>
+        {guides.map(({ slug, title }) => <Link key={slug} href={`/help/${slug}`}>{title}</Link>)}
       </nav>
       <div className="footerContact">
         <WhatsAppLink
           className="whatsappButton footerWhatsapp"
           label="Chat on WhatsApp"
         />
-        <a href="mailto:care@myadwice.com">care@myadwice.com</a>
+        <a href={`mailto:${email}`}>{email}</a>
+        <span>Contact hours {contactHours}</span>
         <div className="footerPhones" aria-label="Phone numbers">
-          <a href="tel:+46761889848">
+          <a href={`tel:${phones[0]}`}>
             <span aria-hidden="true">🇸🇪</span>
-            <span>Sweden: 0761889848</span>
+            <span>{phones[0]}</span>
           </a>
-          <a href="tel:+917011410689">
+          <a href={`tel:${phones[1]}`}>
             <span aria-hidden="true">🇮🇳</span>
-            <span>India: 7011410689</span>
+            <span>{phones[1]}</span>
           </a>
         </div>
         <span>© 2026 Adwice</span>
